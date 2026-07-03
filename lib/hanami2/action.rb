@@ -35,10 +35,10 @@ module Hanami2
       @gem_loader ||= Zeitwerk::Loader.new.tap do |loader|
         root = File.expand_path("..", __dir__) # => lib
         loader.tag = "hanami2-controller"
-        loader.push_dir("#{root}/hanami", namespace: Hanami2)
+        loader.push_dir("#{root}/hanami2", namespace: Hanami2)
         loader.ignore(
-          "#{root}/hanami/controller/version.rb",
-          "#{root}/hanami/action/{constants,errors,rack_utils,validatable}.rb"
+          "#{root}/hanami2/controller/version.rb",
+          "#{root}/hanami2/action/{constants,errors,rack_utils,validatable}.rb"
         )
         loader.inflector.inflect("csrf_protection" => "CSRFProtection")
       end
