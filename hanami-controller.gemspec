@@ -7,11 +7,11 @@ $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 require "hanami/controller/version"
 
 Gem::Specification.new do |spec|
-  spec.name          = "hanami-controller"
+  spec.name          = "hanami2-controller"
   spec.authors       = ["Hanakai team"]
   spec.email         = ["info@hanakai.org"]
   spec.license       = "MIT"
-  spec.version       = Hanami::Controller::VERSION.dup
+  spec.version       = Hanami2::Controller::VERSION.dup
 
   spec.summary       = "Complete, fast and testable actions for Rack and Hanami"
   spec.description   = spec.summary

@@ -2,11 +2,11 @@
 
 require "dry/configurable"
 
-module Hanami
+module Hanami2
   class Action
-    # Config for `Hanami::Action` classes.
+    # Config for `Hanami2::Action` classes.
     #
-    # @see Hanami::Action.config
+    # @see Hanami2::Action.config
     #
     # @api public
     # @since 2.0.0
@@ -88,7 +88,7 @@ module Hanami
       # @api public
       def format(*formats)
         msg = <<~TEXT
-          Hanami::Action `config.format` is deprecated and will be removed in Hanami 2.4.
+          Hanami2::Action `config.format` is deprecated and will be removed in Hanami 2.4.
 
           Please use `config.formats.register` and/or `config.formats.accept` instead.
 
@@ -113,7 +113,7 @@ module Hanami
       #
       #   @return [String]
       #
-      #   @see Hanami::Action::Mime
+      #   @see Hanami2::Action::Mime
       #
       #   @since 0.3.0
 

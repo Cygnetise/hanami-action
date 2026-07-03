@@ -5,7 +5,7 @@ require "rack/utils"
 require "rack/mime"
 require_relative "errors"
 
-module Hanami
+module Hanami2
   class Action
     # @api private
     module Mime
@@ -211,7 +211,7 @@ module Hanami
         #
         # @example Unknown format name
         #   format_and_media_type(:unknown, config)
-        #   # raises Hanami::Action::UnknownFormatError
+        #   # raises Hanami2::Action::UnknownFormatError
         #
         # @example Unknown content type
         #   format_and_media_type("application/unknown", config)
@@ -219,7 +219,7 @@ module Hanami
         #
         # @return [Array<(Symbol, String)>]
         #
-        # @raise [Hanami::Action::UnknownFormatError] if an unknown format name is given
+        # @raise [Hanami2::Action::UnknownFormatError] if an unknown format name is given
         #
         # @api private
         def format_and_media_type(value, config)
@@ -289,7 +289,7 @@ module Hanami
           return configured_types if configured_types.any?
 
           FORMATS
-            .fetch(format) { raise Hanami::Action::UnknownFormatError.new(format) }
+            .fetch(format) { raise Hanami2::Action::UnknownFormatError.new(format) }
             .accept_types
         end
 
@@ -313,7 +313,7 @@ module Hanami
           return configured_types if configured_types.any?
 
           FORMATS
-            .fetch(format) { raise Hanami::Action::UnknownFormatError.new(format) }
+            .fetch(format) { raise Hanami2::Action::UnknownFormatError.new(format) }
             .content_types
         end
 
@@ -378,7 +378,7 @@ module Hanami
           return configured_type if configured_type
 
           FORMATS
-            .fetch(format) { raise Hanami::Action::UnknownFormatError.new(format) }
+            .fetch(format) { raise Hanami2::Action::UnknownFormatError.new(format) }
             .media_type
         end
       end

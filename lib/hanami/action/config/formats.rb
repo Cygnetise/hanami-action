@@ -3,7 +3,7 @@
 require "hanami/utils/kernel"
 require "dry/core"
 
-module Hanami
+module Hanami2
   class Action
     class Config
       # Action format configuration.
@@ -33,7 +33,7 @@ module Hanami
         # @api public
         def values
           msg = <<~TEXT
-            Hanami::Action `config.formats.values` is deprecated and will be removed in Hanami 2.4.
+            Hanami2::Action `config.formats.values` is deprecated and will be removed in Hanami 2.4.
 
             Please use `config.formats.accepted` instead.
 
@@ -172,7 +172,7 @@ module Hanami
         # @api public
         def add(format, mime_types)
           msg = <<~TEXT
-            Hanami::Action `config.formats.add` is deprecated and will be removed in Hanami 2.4.
+            Hanami2::Action `config.formats.add` is deprecated and will be removed in Hanami 2.4.
 
             Please use `config.formats.register` instead.
 

@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
-RSpec.describe Hanami::Action::Response, "status codes" do
+RSpec.describe Hanami2::Action::Response, "status codes" do
   subject(:response) {
     described_class.new(
       env: rack_env,
       request: request,
-      config: Hanami::Action.config.dup
+      config: Hanami2::Action.config.dup
     )
   }
   let(:request) {
-    Hanami::Action::Request.new(
+    Hanami2::Action::Request.new(
       env: rack_env,
       params: {},
       session_enabled: true
@@ -25,15 +25,15 @@ RSpec.describe Hanami::Action::Response, "status codes" do
   end
 
   it "translates a symbolic status to integer" do
-    response.status = Hanami::Action.rack_3? ? :unprocessable_content : :unprocessable_entity
+    response.status = Hanami2::Action.rack_3? ? :unprocessable_content : :unprocessable_entity
     expect(response.status).to eql 422
   end
 
-  it "raises Hanami::Action::UnknownHttpStatusError if given an unrecognized integer status" do
-    expect { response.status = 999 }.to raise_error(Hanami::Action::UnknownHttpStatusError)
+  it "raises Hanami2::Action::UnknownHttpStatusError if given an unrecognized integer status" do
+    expect { response.status = 999 }.to raise_error(Hanami2::Action::UnknownHttpStatusError)
   end
 
-  it "raises Hanami::Action::UnknownHttpStatusError if given an unrecognized symbolic status" do
-    expect { response.status = :invalid_status }.to raise_error(Hanami::Action::UnknownHttpStatusError)
+  it "raises Hanami2::Action::UnknownHttpStatusError if given an unrecognized symbolic status" do
+    expect { response.status = :invalid_status }.to raise_error(Hanami2::Action::UnknownHttpStatusError)
   end
 end

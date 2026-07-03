@@ -2,7 +2,7 @@
 
 require "forwardable"
 
-module Hanami
+module Hanami2
   class Action
     class Request < ::Rack::Request
       # Wrapper for Rack-provided sessions, allowing access using symbol keys.
@@ -45,7 +45,7 @@ module Hanami
         alias_method :include?, :key?
 
         def ==(other)
-          Utils::Hash.deep_symbolize(@session) == Utils::Hash.deep_symbolize(other)
+          Hanami::Utils::Hash.deep_symbolize(@session) == Hanami::Utils::Hash.deep_symbolize(other)
         end
 
         private

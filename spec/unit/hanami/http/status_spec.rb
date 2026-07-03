@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe Hanami::Http::Status do
+RSpec.describe Hanami2::Http::Status do
   subject(:status) { described_class }
 
   describe ".for_code" do
@@ -23,11 +23,11 @@ RSpec.describe Hanami::Http::Status do
     it "raises UnknownHttpStatusError for unknown status codes" do
       expect {
         status.for_code(999)
-      }.to raise_error(Hanami::Action::UnknownHttpStatusError)
+      }.to raise_error(Hanami2::Action::UnknownHttpStatusError)
 
       expect {
         status.for_code(:foo)
-      }.to raise_error(Hanami::Action::UnknownHttpStatusError)
+      }.to raise_error(Hanami2::Action::UnknownHttpStatusError)
     end
   end
 
@@ -51,11 +51,11 @@ RSpec.describe Hanami::Http::Status do
     it "raises UnknownHttpStatusError for unknown status codes" do
       expect {
         status.lookup(999)
-      }.to raise_error(Hanami::Action::UnknownHttpStatusError)
+      }.to raise_error(Hanami2::Action::UnknownHttpStatusError)
 
       expect {
         status.lookup(:foo)
-      }.to raise_error(Hanami::Action::UnknownHttpStatusError)
+      }.to raise_error(Hanami2::Action::UnknownHttpStatusError)
     end
   end
 
@@ -79,11 +79,11 @@ RSpec.describe Hanami::Http::Status do
     it "raises UnknownHttpStatusError for unknown status codes" do
       expect {
         status.message_for(999)
-      }.to raise_error(Hanami::Action::UnknownHttpStatusError)
+      }.to raise_error(Hanami2::Action::UnknownHttpStatusError)
 
       expect {
         status.message_for(:foo)
-      }.to raise_error(Hanami::Action::UnknownHttpStatusError)
+      }.to raise_error(Hanami2::Action::UnknownHttpStatusError)
     end
   end
 
