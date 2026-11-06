@@ -416,7 +416,7 @@ end
 
 class SafeStringRedirectAction < Hanami2::Action
   def handle(*, res)
-    location = Hanami2::View::HTML::SafeString.new("/destination")
+    location = Hanami::View::HTML::SafeString.new("/destination")
     res.redirect_to location
   end
 end
@@ -1171,7 +1171,7 @@ module SendFileTest
 
   class Application
     def initialize # rubocop:disable Metrics/AbcSize
-      router = Hanami2::Router.new do
+      router = Hanami::Router.new do
         get "/files/flow",                    to: Files::Flow.new
         get "/files/unsafe_local",            to: Files::UnsafeLocal.new
         get "/files/unsafe_public",           to: Files::UnsafePublic.new
@@ -1259,7 +1259,7 @@ module HeadTest
         }
       end
 
-      router = Hanami2::Router.new do
+      router = Hanami::Router.new do
         get "/",           to: Home::Index.new
         get "/code/:code", to: Home::Code.new
         get "/override",   to: Home::Override.new
@@ -1440,7 +1440,7 @@ module FullStack
 
   class Application
     def initialize # rubocop:disable Metrics/AbcSize
-      routes = Hanami2::Router.new do
+      routes = Hanami::Router.new do
         get "/",     to: FullStack::Controllers::Home::Index.new
         get "/head", to: FullStack::Controllers::Home::Head.new
         resources :books, only: %i[index create update]
@@ -1531,7 +1531,7 @@ module SessionWithCookies
   class Application
     def initialize
       resolver = EndpointResolver.new(namespace: SessionWithCookies::Controllers)
-      routes   = Hanami2::Router.new(resolver: resolver) do
+      routes   = Hanami::Router.new(resolver: resolver) do
         get "/", to: SessionWithCookies::Controllers::Home::Index.new
       end
 
@@ -1564,7 +1564,7 @@ module SessionsWithoutCookies
 
   class Application
     def initialize
-      routes = Hanami2::Router.new do
+      routes = Hanami::Router.new do
         get "/", to: SessionsWithoutCookies::Controllers::Home::Index.new
       end
 
@@ -1667,7 +1667,7 @@ module Mimes
 
   class Application
     def initialize
-      @router = Hanami2::Router.new do
+      @router = Hanami::Router.new do
         get "/",                   to: Mimes::Default.new
         get "/custom",             to: Mimes::Custom.new
         get "/accept",             to: Mimes::Accept.new
@@ -1698,7 +1698,7 @@ module MimesWithDefault
 
   class Application
     def initialize
-      @router = Hanami2::Router.new do
+      @router = Hanami::Router.new do
         get "/default_and_accept", to: MimesWithDefault::Default.new
       end
     end
@@ -1712,7 +1712,7 @@ end
 module RouterIntegration
   class Application
     def initialize
-      routes = Hanami2::Router.new do
+      routes = Hanami::Router.new do
         get "/",         to: Root.new
         get "/team",     to: About::Team.new
         get "/contacts", to: About::Contacts.new
@@ -1724,7 +1724,7 @@ module RouterIntegration
 
       @app = Rack::Builder.new do
         use Rack::Lint
-        use Hanami2::Middleware::BodyParser, :json
+        use Hanami::Middleware::BodyParser, :json
         run routes
       end.to_app
     end
@@ -1740,7 +1740,7 @@ module SessionIntegration
     def initialize
       resolver = EndpointResolver.new
 
-      routes = Hanami2::Router.new(resolver: resolver) do
+      routes = Hanami::Router.new(resolver: resolver) do
         get    "/",       to: Dashboard::Index.new
         post   "/login",  to: Session::Create.new
         delete "/logout", to: Sessions::Destroy.new
@@ -1853,7 +1853,7 @@ module Flash
 
   class Application
     def initialize
-      routes = Hanami2::Router.new do
+      routes = Hanami::Router.new do
         get "/",      to: Flash::Controllers::Home::Index.new
         post "/",     to: Flash::Controllers::Home::Index.new
         get "/print", to: Flash::Controllers::Home::Print.new
@@ -1932,7 +1932,7 @@ module Inheritance
 
   class Application
     def initialize
-      @routes = Hanami2::Router.new do
+      @routes = Hanami::Router.new do
         resources :books, only: %i[show destroy]
       end
     end

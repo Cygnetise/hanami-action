@@ -84,9 +84,9 @@ RSpec.describe Hanami2::Action::Params do
         end
       end
 
-      context "with Hanami2::Router" do
+      context "with Hanami::Router" do
         it "returns all the params as they are" do
-          # Hanami2::Router params are always symbolized
+          # Hanami::Router params are always symbolized
           response = action.call("router.params" => {id: "23"})
 
           if RUBY_VERSION < "3.4"
@@ -144,7 +144,7 @@ RSpec.describe Hanami2::Action::Params do
           end
         end
 
-        context "with Hanami2::Router" do
+        context "with Hanami::Router" do
           it "returns only the listed params" do
             response = action.call("router.params" => {id: 23, another: "x"})
 
@@ -189,7 +189,7 @@ RSpec.describe Hanami2::Action::Params do
           end
         end
 
-        context "with Hanami2::Router" do
+        context "with Hanami::Router" do
           it "returns only the listed params" do
             response = action.call("router.params" => {username: "jodosha", y: "x"})
 

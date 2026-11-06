@@ -82,7 +82,7 @@ module Errors
 
   class Application
     def initialize
-      routes = Hanami2::Router.new do
+      routes = Hanami::Router.new do
         get "/without_message",     to: Errors::WithoutMessage.new
         get "/with_message",        to: Errors::WithMessage.new
         get "/with_custom_message", to: Errors::WithCustomMessage.new

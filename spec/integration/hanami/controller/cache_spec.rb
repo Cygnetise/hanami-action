@@ -56,7 +56,7 @@ module CacheControl
 
   class Application
     def initialize
-      routes = Hanami2::Router.new do
+      routes = Hanami::Router.new do
         get "/default",            to: CacheControl::Default.new
         get "/overriding",         to: CacheControl::Overriding.new
         get "/symbol",             to: CacheControl::Symbol.new
@@ -145,7 +145,7 @@ module Expires
 
   class Application
     def initialize
-      routes = Hanami2::Router.new do
+      routes = Hanami::Router.new do
         get "/default",              to: Expires::Default.new
         get "/overriding",           to: Expires::Overriding.new
         get "/symbol",               to: Expires::Symbol.new
@@ -192,7 +192,7 @@ module ConditionalGet
 
   class Application
     def initialize
-      routes = Hanami2::Router.new do
+      routes = Hanami::Router.new do
         get "/etag",                    to: ConditionalGet::Etag.new
         get "/last-modified",           to: ConditionalGet::LastModified.new
         get "/etag-last-modified",      to: ConditionalGet::EtagLastModified.new
