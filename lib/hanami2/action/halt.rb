@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "hanami/http/status"
+require "hanami2/http/status"
 
 module Hanami2
   class Action
