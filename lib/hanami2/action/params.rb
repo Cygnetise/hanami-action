@@ -343,6 +343,16 @@ module Hanami2
 
       private
 
+      # Returns the raw params: the query string and form body params from Rack, with Hanami Router's
+      # params merged over them.
+      #
+      # Route params take precedence over query string and body params because of two merges, both
+      # with the route params last:
+      #
+      # 1. Hanami Router builds its params from the body, query string and path params, merging the
+      #    path params last. This ordering is specified in hanami-router's own specs.
+      # 2. This method merges the router's params over the Rack params.
+      #
       # @since 0.7.0
       # @api private
       def _extract_params
@@ -350,7 +360,7 @@ module Hanami2
 
         if env.key?(Action::RACK_INPUT)
           result.merge! ::Rack::Request.new(env).params
-          result.merge! _router_params
+          _merge_params(result, _router_params)
         else
           result.merge! _router_params(env)
           env[Action::REQUEST_METHOD] ||= Action::DEFAULT_REQUEST_METHOD
@@ -363,6 +373,35 @@ module Hanami2
       # @api private
       def _router_params(fallback = {})
         env.fetch(ROUTER_PARAMS, fallback)
+      end
+
+      # Merges params into result, writing each value under both the String and Symbol forms of
+      # its key.
+      #
+      # Rack params have String keys and router params have Symbol keys. A plain merge would keep
+      # both forms of a param, and reading the String form would return the Rack value rather than
+      # the router's.
+      #
+      # Existing keys have their values replaced, never removed, so code reading the String form
+      # (such as CSRF protection reading "_csrf_token") still finds them.
+      #
+      # @api private
+      def _merge_params(result, params)
+        params.each { |key, value| _merge_param(result, key, value) }
+      end
+
+      # @api private
+      def _merge_param(result, key, value)
+        case key
+        when Symbol
+          result[key.name] = value if result.key?(key.name)
+        when String
+          # A key that isn't valid UTF-8 can't match a route param, and converting it to a Symbol
+          # would raise.
+          result[key.to_sym] = value if key.valid_encoding? && result.key?(key.to_sym)
+        end
+
+        result[key] = value
       end
     end
   end
